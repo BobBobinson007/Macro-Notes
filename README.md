@@ -1,84 +1,173 @@
-#    \  |                          \ |        |              
-#   |\/ |   _` |   _|   _| _ \    .  |   _ \   _|   -_) (_-< 
-#  _|  _| \__,_| \__| _| \___/   _|\_| \___/ \__| \___| ___/ 
+<div align="center">
 
-A local, terminal-based note manager with a built-in REST API — no cloud, no account, just your notes.
-MacroNotes runs entirely in your terminal. Notes are stored as plain .txt files on your machine. Everything stays local, everything stays yours.
+```
+       ╭────────────────────────────────────────────────────────────╮
+       │   \  |                           \ |          |            │
+       │  |\/ |   _` |   _|   _| _ \     .  |   _ \   _|   -_)      │
+       │ _|  _| \__,_| \__| _| \___/    _|\_| \___/ \__| \___|      │
+       ╰────────────────────────────────────────────────────────────╯
+```
 
-Features
+### 🗒️ A local, terminal-based note manager with a built-in REST API
 
-TUI Navigation — keyboard-driven interface with arrow keys and Enter
-Color Themes — 6 built-in color schemes, switchable at any time
-Full CRUD — create, read, edit, and delete notes
-Built-in REST API — access your notes over HTTP from any device on your network
-API Key Management — fine-grained permissions per key (read, write, create, delete)
-Plain text storage — notes are .txt files, readable without MacroNotes
+![Python](https://img.shields.io/badge/Python-3.8+-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20macOS%20%7C%20Windows-lightgrey?style=for-the-badge&logo=windows-terminal&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
+![REST API](https://img.shields.io/badge/REST-API%20included-FF6B35?style=for-the-badge&logo=fastapi&logoColor=white)
+![Storage](https://img.shields.io/badge/Storage-100%25%20local-brightgreen?style=for-the-badge&logo=files&logoColor=white)
 
+> **No cloud. No account. No bullshit. Just your notes — on your machine.**
 
-Installation
-Requirements
+</div>
 
-Python 3.8+
-Git
+---
 
-Quick Install
-Run the installer — it handles everything automatically:
-bashpython install.py
-The installer will:
+## ✨ Features
 
-Check and install required Python packages (readchar)
-Ask for your display name
-Let you pick a color scheme
-Set your API port
-Clone the repository into ~/MacroNotes
-Generate your config.json
+| | Feature | Description |
+|---|---|---|
+| ⌨️ | **TUI Navigation** | Keyboard-driven interface — arrow keys & Enter, no mouse needed |
+| 🎨 | **Color Themes** | 6 built-in schemes, switchable live inside the app |
+| 📝 | **Full CRUD** | Create, read, edit and delete notes with ease |
+| 🌐 | **Built-in REST API** | Access your notes over HTTP from any device on your network |
+| 🔑 | **API Key Management** | Per-key permissions: `read` · `write` · `create` · `delete` |
+| 📄 | **Plain Text Storage** | Notes are `.txt` files — readable without MacroNotes, forever |
 
-Manual Install
-bashgit clone https://github.com/BobBobinson007/Macro-Notes.git ~/MacroNotes
+---
+
+## 🚀 Installation
+
+### ⚡ Quick Install — Recommended
+
+Just run the installer and follow the steps:
+
+```bash
+python install.py
+```
+
+The installer will guide you through everything:
+
+```
+  ✓  1.  Check & install Python packages
+  ✓  2.  Set your display name
+  ✓  3.  Pick a color scheme  (arrow keys!)
+  ✓  4.  Choose your API port
+  ✓  5.  git clone → ~/MacroNotes
+  ✓  6.  Generate config.json
+```
+
+### 🔧 Manual Install
+
+```bash
+git clone https://github.com/BobBobinson007/Macro-Notes.git ~/MacroNotes
 cd ~/MacroNotes
 pip install readchar
 python main.py
+```
 
-Usage
-bashcd ~/MacroNotes
+### 📋 Requirements
+
+- 🐍 Python `3.8+`
+- 🗂️ Git
+- 📦 `readchar` *(installed automatically by the installer)*
+
+---
+
+## 🖥️ Usage
+
+```bash
+cd ~/MacroNotes
 python main.py
-Navigate the menu with ↑ ↓ and confirm with Enter.
-Menu ItemDescriptionView NotesBrowse and read your notesNew NoteCreate a new noteEdit NotesModify an existing noteRemove NotesDelete a noteSettingsPersonalization & developer tools
+```
 
-REST API
-MacroNotes includes a lightweight HTTP API server you can toggle from inside the app under Settings → Developer → go.
-Authentication
-Every request requires an API key in the header:
+Navigate with `↑` `↓`, confirm with `Enter`, go back with `← Zurück`.
+
+```
+  ╭──────────────┬─────────────────────────────────────────┬───╮
+  │ 📋 View Notes│  Browse and read your notes             │ ● │
+  ├──────────────┼─────────────────────────────────────────┼───┤
+  │ ✏️  New Note  │  Create a new note                      │ ○ │
+  ├──────────────┼─────────────────────────────────────────┼───┤
+  │ 📝 Edit Notes│  Modify an existing note                 │ ○ │
+  ├──────────────┼─────────────────────────────────────────┼───┤
+  │ 🗑️  Remove   │  Delete a note                          │ ○ │
+  ├──────────────┼─────────────────────────────────────────┼───┤
+  │ ⚙️  Settings │  Themes, name, developer tools           │ ○ │
+  ╰──────────────┴─────────────────────────────────────────┴───╯
+```
+
+---
+
+## 🌐 REST API
+
+MacroNotes ships with a lightweight HTTP API server — toggle it under `Settings → Developer → go`.
+
+### 🔐 Authentication
+
+Every request needs an API key in the header:
+
+```http
 X-API-Key: mnk_your_key_here
-Manage keys under Settings → Developer → API-Keys.
-Endpoints
-MethodEndpointPermissionDescriptionGET/notesreadList all notesGET/notes/<id>readGet a specific notePOST/notescreateCreate a new notePUT/notes/<id>writeUpdate a noteDELETE/notes/<id>deleteDelete a note
-Examples
-bash# List all notes
+```
+
+> 🔑 Manage keys inside the app: `Settings → Developer → API-Keys`
+
+---
+
+### 📡 Endpoints
+
+| Method | Endpoint | 🔒 Permission | Description |
+|--------|----------|--------------|-------------|
+| `GET` | `/notes` | `read` | 📋 List all notes |
+| `GET` | `/notes/<id>` | `read` | 🔍 Get a specific note |
+| `POST` | `/notes` | `create` | ➕ Create a new note |
+| `PUT` | `/notes/<id>` | `write` | ✏️ Update a note |
+| `DELETE` | `/notes/<id>` | `delete` | 🗑️ Delete a note |
+
+---
+
+### 💻 Examples
+
+**📋 List all notes**
+```bash
 curl -H "X-API-Key: mnk_..." http://localhost:8080/notes
+```
 
-# Get a specific note
+**🔍 Get a specific note**
+```bash
 curl -H "X-API-Key: mnk_..." http://localhost:8080/notes/my_note
+```
 
-# Create a note
+**➕ Create a note**
+```bash
 curl -X POST http://localhost:8080/notes \
   -H "X-API-Key: mnk_..." \
   -H "Content-Type: application/json" \
   -d '{"title": "My Note", "body": "Content goes here"}'
+```
 
-# Update a note
+**✏️ Update a note**
+```bash
 curl -X PUT http://localhost:8080/notes/my_note \
   -H "X-API-Key: mnk_..." \
   -H "Content-Type: application/json" \
   -d '{"body": "Updated content"}'
+```
 
-# Delete a note
+**🗑️ Delete a note**
+```bash
 curl -X DELETE http://localhost:8080/notes/my_note \
   -H "X-API-Key: mnk_..."
+```
 
-Configuration
-config.json is generated by the installer and lives in your MacroNotes folder.
-json{
+---
+
+## ⚙️ Configuration
+
+`config.json` is auto-generated by the installer and lives in your MacroNotes folder. You can also edit it manually anytime.
+
+```json
+{
     "name": "User",
     "design": {
         "name": "Standard",
@@ -88,27 +177,69 @@ json{
     },
     "api_port": 8080
 }
-You can change all settings from inside the app (Settings). The file is human-readable and can also be edited manually.
+```
 
-Note Format
-Notes are stored as .txt files inside the notes/ folder:
-# Note Title
+> 💡 All settings are also changeable live inside the app under `Settings`.
 
-Your content starts here.
-It can span multiple lines.
-The filename is derived from the title (spaces → underscores, special characters removed).
+---
 
-Color Themes
-NameColorStandardWhiteAliceMagentaCharlieGreenDaisyYellowEddieBlueFionaRed
-Switch themes under Settings → Farbe ändern.
+## 🎨 Color Themes
 
-Project Structure
-MacroNotes/
-├── main.py          # Main application
-├── config.json      # User configuration (generated on first run / by installer)
-├── api_keys.json    # API key store (created when first key is added)
-└── notes/           # Your notes (auto-created)
-    └── *.txt
+| Theme | Color | Preview |
+|-------|-------|---------|
+| **Standard** | White | ⬜ |
+| **Alice** | Magenta | 🟣 |
+| **Charlie** | Green | 🟢 |
+| **Daisy** | Yellow | 🟡 |
+| **Eddie** | Blue | 🔵 |
+| **Fiona** | Red | 🔴 |
 
-License
-MIT — do whatever you want with it.
+> Switch themes: `Settings → Farbe ändern`
+
+---
+
+## 📄 Note Format
+
+Notes are stored as plain `.txt` files in the `notes/` subfolder:
+
+```
+# My Note Title
+
+This is the note body.
+It can span as many lines as you want.
+No proprietary format, no lock-in.
+```
+
+> 📁 Filename = title with spaces → underscores and special chars removed.
+> Example: `"Shopping List"` → `Shopping_List.txt`
+
+---
+
+## 🗂️ Project Structure
+
+```
+📁 MacroNotes/
+├── 🐍 main.py            ← Main application
+├── ⚙️  config.json        ← Your configuration
+├── 🔑 api_keys.json      ← API keys (created when first key is added)
+└── 📁 notes/             ← Your notes live here
+    ├── 📄 my_first_note.txt
+    ├── 📄 shopping_list.txt
+    └── 📄 ...
+```
+
+---
+
+## 📜 License
+
+```
+MIT License — do whatever you want with it.
+```
+
+---
+
+<div align="center">
+
+Made with 🖤 in the terminal &nbsp;·&nbsp; **MacroNotes** &nbsp;·&nbsp; MIT License
+
+</div>
